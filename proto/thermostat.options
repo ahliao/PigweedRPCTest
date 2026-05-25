@@ -1,0 +1,9 @@
+# Nanopb sizing options live next to the .proto and are consumed by protoc-gen-nanopb.
+# This schema intentionally uses only scalar fields, so Nanopb does not require max
+# sizes. Keep this file anyway because real embedded schemas often need entries like:
+#
+# tutorial.thermostat.DeviceInfo.serial max_size:32
+# tutorial.thermostat.Readings.samples max_count:16
+#
+# Rule of thumb: every string, bytes, or repeated field in an embedded Nanopb schema
+# should have an explicit bound unless you intentionally use callback fields.

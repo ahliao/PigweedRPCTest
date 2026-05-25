@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package tutorial.thermostat;
+
+// A small API that is realistic enough for embedded RPC examples:
+// a host asks a device for sensor state and changes a control setpoint.
+service Thermostat {
+  // Unary RPC: one request packet, one response packet.
+  rpc GetStatus(Empty) returns (Status);
+
+  // Unary RPC with a non-empty request payload.
+  rpc SetTarget(SetTargetRequest) returns (Status);
+
+  // Server-streaming RPC: one request, then zero or more response packets.
+  rpc Watch(WatchRequest) returns (stream Status);
+}
+
+message Empty {}
+
+message SetTargetRequest {
+  sint32 target_milli_c = 1;
+}
+
+message WatchRequest {
+  uint32 sample_count = 1;
+}
+
+message Status {
+  sint32 current_milli_c = 1;
+  sint32 target_milli_c = 2;
+  bool heater_on = 3;
+}
